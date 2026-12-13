@@ -4,6 +4,8 @@
 
 ### RdsDump <a name="RdsDump" id="cdk-rds-dump.RdsDump"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 #### Initializers <a name="Initializers" id="cdk-rds-dump.RdsDump.Initializer"></a>
 
 ```typescript
