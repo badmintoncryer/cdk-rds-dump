@@ -1,11 +1,18 @@
-import { awscdk } from "projen";
+import { awscdk, github, javascript } from "projen";
 import { ReleaseTrigger } from "projen/lib/release";
 const project = new awscdk.AwsCdkConstructLibrary({
   author: "Kazuho CryerShinozuka",
   authorAddress: "malaysia.cryer@gmail.com",
   cdkVersion: "2.125.0",
   defaultReleaseBranch: "main",
-  jsiiVersion: "~5.3.0",
+  packageManager: javascript.NodePackageManager.YARN_CLASSIC,
+  githubOptions: {
+    pullRequestLintOptions: {
+      trigger: github.PullRequestLintTrigger.PULL_REQUEST,
+    },
+  },
+  workflowNodeVersion: "26",
+  jsiiVersion: "~6.0.0",
   name: "cdk-rds-dump",
   projenrcTs: true,
   prettier: true,
@@ -47,6 +54,6 @@ const project = new awscdk.AwsCdkConstructLibrary({
   // packageName: undefined,  /* The "name" in package.json. */
 });
 project.projectBuild.testTask.exec(
-  "yarn tsc -p tsconfig.dev.json && yarn integ-runner",
+  "yarn tsc -p test/tsconfig.json --noEmit false --outDir . && yarn integ-runner",
 );
 project.synth();
