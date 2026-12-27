@@ -20,9 +20,11 @@ const project = new awscdk.AwsCdkConstructLibrary({
   description: "CDK Construct Library by Typescript for RDS Dump",
   keywords: ["aws", "cdk", "lambda", "aws-cdk", "rds"],
   gitignore: ["*.js", "*.d.ts", "!test/.*.snapshot/**/*", ".tmp"],
+  npmTrustedPublishing: true,
   publishToPypi: {
     distName: "cdk-rds-dump",
     module: "cdk_rds_dump",
+    trustedPublishing: true,
   },
   lambdaOptions: {
     runtime: awscdk.LambdaRuntime.NODEJS_22_X,
